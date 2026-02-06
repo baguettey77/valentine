@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachel, Be My Valentine 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0f1020; --card:#171836; --accent:#ff4d6d; --text:#f6f7fb; --muted:#c8c9ff; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background: radial-gradient(1200px 600px at 20% 10%, #1b1c3a, var(--bg)), radial-gradient(800px 400px at 80% 90%, #1a1030, var(--bg)); color:var(--text); overflow:hidden; }
+
+    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .heart { position:absolute; width:14px; height:14px; background:var(--accent); transform:rotate(45deg); animation: float 10s linear infinite; opacity:.8; border-radius:2px; }
+    .heart::before,.heart::after{content:""; position:absolute; width:14px; height:14px; background:var(--accent); border-radius:50%;}
+    .heart::before{left:-7px;} .heart::after{top:-7px;}
+    @keyframes float{from{transform:translateY(110vh) rotate(45deg);} to{transform:translateY(-10vh) rotate(45deg);}}
+
+    .wrap{position:relative; z-index:1; height:100%; display:grid; place-items:center; padding:24px;}
+    .card{max-width:760px; width:100%; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.12); border-radius:24px; box-shadow:0 20px 60px rgba(0,0,0,.35); padding:32px 28px 36px; text-align:center; backdrop-filter: blur(6px); max-height: calc(100vh - 48px); overflow:hidden;}
+    .badge{display:inline-block; padding:8px 14px; border-radius:999px; background:rgba(255,77,109,.15); color:var(--accent); font-weight:600; letter-spacing:.3px; margin-bottom:10px;}
+    h1{margin:8px 0 10px; font-size:clamp(28px,5vw,44px); line-height:1.1; font-weight:800;} .script{font-family:Pacifico,cursive; font-weight:400;}
+    p{margin:10px auto 20px; color:var(--muted); max-width:56ch; font-size:1.05rem;}
+    .buttons{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+    button{appearance:none; border:none; cursor:pointer; padding:14px 22px; border-radius:14px; font-weight:700; font-size:1rem; transition:transform .12s ease, box-shadow .12s ease, background .12s ease;}
+    .primary{background:linear-gradient(135deg, var(--accent), #ff7a8a); color:white; box-shadow:0 10px 24px rgba(255,77,109,.45);} .primary:hover{transform:translateY(-2px) scale(1.02); box-shadow:0 14px 28px rgba(255,77,109,.55);} 
+    .secondary{background:#2a2b5a; color:#e6e7ff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);} .secondary:hover{transform:translateY(-1px);} 
+
+    /* Pages + transitions */
+    .page{display:none; opacity:0; transform: translateY(8px);}
+    .page.active{display:block; animation: fadeIn .35s ease-out forwards;}
+    @keyframes fadeIn{to{opacity:1; transform: translateY(0);}}
+
+    .field{display:grid; gap:8px; max-width:520px; margin:10px auto;} input,textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:#1a1b3d; color:var(--text);} textarea{min-height:120px; resize:vertical;}
+
+    .footer{margin-top:12px; font-size:.9rem; color:#b9bbff; opacity:.9;}
+
+    /* Invitation image area */
+    .invite-wrap{display:grid; place-items:center; gap:10px; height:100%;}
+    .invite-scroll{width:100%; max-height: 60vh; overflow:auto; border-radius:16px;}
+    .invite-img{width:100%; height:auto; display:block; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.35); transform: scale(.96); opacity:0; animation: popIn .5s ease-out .15s forwards;}
+    @keyframes popIn{to{transform: scale(1); opacity:1;}}
+
+    /* confetti hearts */
+    .burst{position:fixed; inset:0; pointer-events:none; z-index:2;} .burst .bheart{position:absolute; width:12px; height:12px; background:var(--accent); transform:rotate(45deg); border-radius:2px; animation: pop 1.8s ease-out forwards;} .burst .bheart::before,.burst .bheart::after{content:""; position:absolute; width:12px; height:12px; background:var(--accent); border-radius:50%;} .burst .bheart::before{left:-6px;} .burst .bheart::after{top:-6px;} @keyframes pop{from{transform:translate(0,0) rotate(45deg) scale(1); opacity:1;} to{transform:translate(var(--dx), var(--dy)) rotate(45deg) scale(.6); opacity:0;}}
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="wrap">
+    <div class="card">
+
+      <!-- PAGE 1: ASK -->
+      <section class="page active" id="page1">
+        <span class="badge">💌 For Rachel</span>
+        <h1>Rachel, will you be my <span class="script">Valentine</span>? 💖</h1>
+        <p>hi baby! Im trying to be a cool tech coding boy so just go along with it muahahahahahaha 😂 WILL YOU BE MY VALENTINE THO?❤️🌹💫</p>
+        <div class="buttons">
+          <button id="yesBtn" class="primary">Yes, of course! 🥰</button>
+          <button id="noBtn" class="secondary">Hmm… maybe later 🙈</button>
+        </div>
+        <p class="footer">(P.S. The “no” button is shy.)</p>
+      </section>
+
+      <!-- PAGE 2: YOUR CUSTOM YES MESSAGE -->
+      <section class="page" id="page2">
+        <span class="badge">🎉 LESGOOO SHE SAYS YES! (She had no choice)😂</span>
+        <h1>Special message for the special-est girl!</h1>
+        <p id="fixedMessage">YAY! ❤️ I'm so glad you picked yes babe. I am so lucky to be able to love you - but even luckier you love me! Hope u like the music heheheheheh 😏</p>
+        <div class="buttons">
+          <button id="toInvite" class="primary">Show the invite 💌</button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: INVITATION IMAGE -->
+      <section class="page" id="page3">
+        <span class="badge">🍽️ Dinner plannnssss</span>
+        <h1>Your Invitation</h1>
+        <div class="invite-wrap">
+          <div class="invite-scroll">
+            <img id="inviteImage" class="invite-img" src="invitation.jpg" alt="Valentine Invitation" />
+          </div>
+          <p class="footer">hehehe see u sooooon baby. I miss u (can't wait to kiss u)</p>
+        </div>
+        <div class="buttons">
+          <button id="backToMsg" class="secondary">Back</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <div class="burst" id="burst"></div>
+
+  <audio id="bgm" src="love-before-bc.mp3" preload="auto"></audio>
+
+  <script>
+    // Floating background hearts
+    const hearts = document.getElementById('hearts');
+    for (let i = 0; i < 24; i++) {
+      const h = document.createElement('div'); h.className = 'heart';
+      const size = 10 + Math.random() * 14; h.style.width = size + 'px'; h.style.height = size + 'px';
+      h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = 8 + Math.random() * 10 + 's'; h.style.animationDelay = -Math.random() * 10 + 's';
+      hearts.appendChild(h);
+    }
+
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const burst = document.getElementById('burst');
+    const toInvite = document.getElementById('toInvite');
+    const backToMsg = document.getElementById('backToMsg');
+
+    function show(page) { [page1, page2, page3].forEach(p => p.classList.remove('active')); page.classList.add('active'); }
+
+    // Make the No button playfully dodge the cursor AND run away when clicked
+    function moveNoButton() {
+      const x = (Math.random() * 240) - 120;
+      const y = (Math.random() * 160) - 80;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNoButton(); });
+
+    yesBtn.addEventListener('click', () => {
+      celebrate();
+      const bgm = document.getElementById('bgm'); if (bgm) { bgm.volume = 0.6; bgm.play().catch(()=>{}); }
+      show(page2);
+    });
+
+    toInvite.addEventListener('click', () => { show(page3); });
+    backToMsg.addEventListener('click', () => show(page2));
+
+    function celebrate(){ const cx = window.innerWidth/2; const cy = window.innerHeight/2; for(let i=0;i<80;i++){ const b=document.createElement('div'); b.className='bheart'; const a=Math.random()*Math.PI*2; const d=80+Math.random()*220; b.style.left=cx+'px'; b.style.top=cy+'px'; b.style.setProperty('--dx', Math.cos(a)*d+'px'); b.style.setProperty('--dy', Math.sin(a)*d+'px'); burst.appendChild(b); setTimeout(()=>b.remove(),2000);} }
+  </script>
+</body>
+</html>
